@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Linq.Expressions;
 using System.Reflection;
 using Bot_web_api.Data;
 using Microsoft.EntityFrameworkCore;
@@ -73,15 +74,42 @@ static class TableEndpoints
             : null;
 
         // GET /api/{schema}/{tabella}?page=1&pageSize=100  -> righe paginate, le più recenti per prime
-        app.MapGet(table.Route, async (BotDbContext db, int page = 1, int pageSize = 100) =>
+        // &sort=symbol:asc,id:desc  -> ordinamento su più colonne, nell'ordine di priorità indicato
+        app.MapGet(table.Route, async (BotDbContext db, int page = 1, int pageSize = 100, string? sort = null) =>
         {
             page = Math.Max(page, 1);
             pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
 
+            // Solo colonne presenti nel modello: il testo ricevuto non finisce mai nella query.
+            var order = new List<(string Property, bool Descending)>();
+            foreach (var item in (sort ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                var parts = item.Split(':', StringSplitOptions.TrimEntries);
+                var property = table.EntityType.GetProperties()
+                    .FirstOrDefault(p => p.Name.Equals(parts[0], StringComparison.OrdinalIgnoreCase));
+                var direction = parts.Length > 1 ? parts[1].ToLowerInvariant() : "asc";
+                if (property is null || parts.Length > 2 || direction is not ("asc" or "desc"))
+                    return Results.BadRequest(new { error = $"Ordinamento '{item}' non valido per {table.Name}." });
+                if (order.All(o => o.Property != property.Name))
+                    order.Add((property.Name, direction == "desc"));
+            }
+
+            // La chiave primaria in coda rende stabile la paginazione anche con valori ripetuti.
+            if (key is not null && order.All(o => o.Property != key.Name))
+                order.Add((key.Name, true));
+
             IQueryable<T> query = db.Set<T>();
             var total = await query.CountAsync();
-            if (key is not null)
-                query = query.OrderByDescending(e => EF.Property<object>(e, key.Name));
+
+            IOrderedQueryable<T>? ordered = null;
+            foreach (var (name, descending) in order)
+            {
+                Expression<Func<T, object>> selector = e => EF.Property<object>(e, name);
+                ordered = ordered is null
+                    ? descending ? query.OrderByDescending(selector) : query.OrderBy(selector)
+                    : descending ? ordered.ThenByDescending(selector) : ordered.ThenBy(selector);
+            }
+            query = ordered ?? query;
 
             var rows = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
             return Results.Ok(new { schema = table.Schema, table = table.Name, total, page, pageSize, rows });
