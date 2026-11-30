@@ -9,6 +9,8 @@ public partial class Bot7Signal
 
     public string Symbol { get; set; } = null!;
 
+    public string? NomeTitolo { get; set; }
+
     public string? Strategy { get; set; }
 
     public string? Signal { get; set; }
