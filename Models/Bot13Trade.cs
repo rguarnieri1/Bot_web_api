@@ -11,6 +11,8 @@ public partial class Bot13Trade
 
     public string? Isin { get; set; }
 
+    public string? NomeTitolo { get; set; }
+
     public DateTime OpenTime { get; set; }
 
     public DateTime? CloseTime { get; set; }

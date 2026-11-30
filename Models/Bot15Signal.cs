@@ -11,6 +11,8 @@ public partial class Bot15Signal
 
     public string? Isin { get; set; }
 
+    public string? NomeTitolo { get; set; }
+
     public string? Strategy { get; set; }
 
     public string? Signal { get; set; }

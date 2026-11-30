@@ -274,6 +274,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -317,6 +318,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -347,6 +349,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
 
@@ -388,6 +391,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -431,6 +435,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -461,6 +466,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
 
@@ -502,6 +508,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -545,6 +552,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -575,6 +583,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
 
@@ -616,6 +625,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -659,6 +669,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -689,6 +700,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
         modelBuilder.Entity<Bot15Cycle>(entity =>
@@ -729,6 +741,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -772,6 +785,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -802,6 +816,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
 
@@ -843,6 +858,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.TradeId).HasMaxLength(36);
         });
@@ -886,6 +902,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.Target).HasColumnType("decimal(38, 18)");
             entity.Property(e => e.Timeframe).HasMaxLength(10);
             entity.Property(e => e.TradeId).HasMaxLength(36);
@@ -916,6 +933,7 @@ public partial class BotDbContext : DbContext
             entity.Property(e => e.Strategy).HasMaxLength(200);
             entity.Property(e => e.Symbol).HasMaxLength(50);
             entity.Property(e => e.Isin).HasMaxLength(12);
+            entity.Property(e => e.NomeTitolo).HasMaxLength(200);
             entity.Property(e => e.TargetPrice).HasColumnType("decimal(38, 18)");
         });
 

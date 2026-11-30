@@ -13,6 +13,8 @@ public partial class Bot12OperazioniChiuse
 
     public string? Isin { get; set; }
 
+    public string? NomeTitolo { get; set; }
+
     public string? Strategy { get; set; }
 
     public bool IsLong { get; set; }
