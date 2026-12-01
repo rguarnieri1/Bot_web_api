@@ -12,6 +12,8 @@ public partial class Bot17OperazioniChiuse
     public string? Symbol { get; set; }
 
     public string? Isin { get; set; }
+    
+    public string? NomeTitolo { get; set; }
 
     public string? Strategy { get; set; }
 

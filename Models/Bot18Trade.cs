@@ -10,6 +10,8 @@ public partial class Bot18Trade
     public string? Symbol { get; set; }
 
     public string? Isin { get; set; }
+    
+    public string? NomeTitolo { get; set; }
 
     public DateTime OpenTime { get; set; }
 

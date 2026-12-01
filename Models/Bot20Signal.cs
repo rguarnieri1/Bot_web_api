@@ -10,6 +10,8 @@ public partial class Bot20Signal
     public string Symbol { get; set; } = null!;
 
     public string? Isin { get; set; }
+    
+    public string? NomeTitolo { get; set; }
 
     public string? Strategy { get; set; }
 
