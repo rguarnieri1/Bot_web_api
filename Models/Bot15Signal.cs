@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace Bot_web_api.Models;
@@ -10,8 +10,6 @@ public partial class Bot15Signal
     public string Symbol { get; set; } = null!;
 
     public string? Isin { get; set; }
-
-    public string? NomeTitolo { get; set; }
 
     public string? Strategy { get; set; }
 
@@ -66,4 +64,6 @@ public partial class Bot15Signal
     public string? TradeId { get; set; }
 
     public string Bot { get; set; } = null!;
+
+    public string? NomeTitolo { get; set; }
 }

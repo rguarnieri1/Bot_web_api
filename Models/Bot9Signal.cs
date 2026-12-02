@@ -9,8 +9,6 @@ public partial class Bot9Signal
 
     public string Symbol { get; set; } = null!;
 
-    public string? NomeTitolo { get; set; }
-
     public string? Strategy { get; set; }
 
     public string? Signal { get; set; }
@@ -54,4 +52,6 @@ public partial class Bot9Signal
     public string? TradeId { get; set; }
 
     public string Bot { get; set; } = null!;
+
+    public string? NomeTitolo { get; set; }
 }

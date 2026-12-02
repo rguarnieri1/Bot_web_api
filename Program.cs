@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Text.Json.Serialization.Metadata;
 using Bot_web_api.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -18,6 +19,15 @@ builder.Services.AddDbContext<BotDbContext>(options =>
     options.UseSqlServer(connectionString)
            .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 builder.Services.AddOpenApi();
+
+// La colonna dbo.bots.Bot è la proprietà Bot1 (non può chiamarsi come la classe): nel JSON resta "bot".
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.TypeInfoResolver = options.SerializerOptions.TypeInfoResolver!.WithAddedModifier(type =>
+    {
+        if (type.Type != typeof(Bot_web_api.Models.Bot)) return;
+        foreach (var property in type.Properties.Where(p => p.Name == "bot1"))
+            property.Name = "bot";
+    }));
 
 // CORS: origini autorizzate a chiamare l'API dal browser (Cors:AllowedOrigins in appsettings.json).
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
@@ -86,7 +96,8 @@ static class TableEndpoints
             {
                 var parts = item.Split(':', StringSplitOptions.TrimEntries);
                 var property = table.EntityType.GetProperties()
-                    .FirstOrDefault(p => p.Name.Equals(parts[0], StringComparison.OrdinalIgnoreCase));
+                    .FirstOrDefault(p => p.Name.Equals(parts[0], StringComparison.OrdinalIgnoreCase)
+                        || p.GetColumnName().Equals(parts[0], StringComparison.OrdinalIgnoreCase));
                 var direction = parts.Length > 1 ? parts[1].ToLowerInvariant() : "asc";
                 if (property is null || parts.Length > 2 || direction is not ("asc" or "desc"))
                     return Results.BadRequest(new { error = $"Ordinamento '{item}' non valido per {table.Name}." });

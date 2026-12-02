@@ -9,10 +9,6 @@ public partial class Bot11Trade
 
     public string? Symbol { get; set; }
 
-    public string? Isin { get; set; }
-
-    public string? NomeTitolo { get; set; }
-
     public DateTime OpenTime { get; set; }
 
     public DateTime? CloseTime { get; set; }
@@ -42,4 +38,8 @@ public partial class Bot11Trade
     public string? ExitReason { get; set; }
 
     public string Bot { get; set; } = null!;
+
+    public string? Isin { get; set; }
+
+    public string? NomeTitolo { get; set; }
 }

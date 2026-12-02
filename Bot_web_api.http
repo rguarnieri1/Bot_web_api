@@ -9,5 +9,8 @@ GET {{host}}/api/bot1/bot1_trades?page=1&pageSize=50
 ### Singola riga per chiave primaria
 GET {{host}}/api/bot1/bot1_cycles/1
 
+### Tabella dbo.bots
+GET {{host}}/api/dbo/bots?page=1&pageSize=100&sort=bot:asc,symbol:asc
+
 ### Documento OpenAPI
 GET {{host}}/openapi/v1.json

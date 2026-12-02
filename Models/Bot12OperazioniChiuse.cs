@@ -11,10 +11,6 @@ public partial class Bot12OperazioniChiuse
 
     public string? Symbol { get; set; }
 
-    public string? Isin { get; set; }
-
-    public string? NomeTitolo { get; set; }
-
     public string? Strategy { get; set; }
 
     public bool IsLong { get; set; }
@@ -40,4 +36,8 @@ public partial class Bot12OperazioniChiuse
     public DateTime CloseTime { get; set; }
 
     public string Bot { get; set; } = null!;
+
+    public string? Isin { get; set; }
+
+    public string? NomeTitolo { get; set; }
 }
